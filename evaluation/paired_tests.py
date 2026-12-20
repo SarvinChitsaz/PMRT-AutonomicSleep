@@ -1,7 +1,7 @@
 """Paired Wilcoxon tests on per-subject metrics (reads results/per_subject_metrics/*.csv). Needs pandas, scipy."""
 import os, pandas as pd, numpy as np
 from scipy.stats import wilcoxon
-R = os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')), 'results')
+R = os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')), 'results')
 L = lambda n: pd.read_csv(os.path.join(R, 'per_subject_metrics', n + '.csv')).set_index('record')
 full = L('final_model_v3')
 pairs = {'oneconv': 'structural_no_oneconv', 'EEG only': 'modality_eegonly', 'EMG only': 'modality_emgonly',

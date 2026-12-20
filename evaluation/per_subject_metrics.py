@@ -1,17 +1,18 @@
 """Recompute per-subject, per-fold and pooled metrics from the saved test predictions.
 
-Usage (from the package root):  python code/package_scripts/per_subject_metrics.py
+Usage (from the repository root):  python evaluation/per_subject_metrics.py [run_name ...]
 Needs only numpy and pandas. Writes:
   results/per_subject_metrics/<run>.csv   one row per subject
   results/per_fold_metrics/<run>.csv      one row per fold (windows of that fold pooled)
   results/pooled_metrics_recomputed.csv   all folds pooled, one row per run
-Definitions follow the paper (see MANIFEST.md). These files were produced by this
-script for the package; the original notebooks computed the published numbers.
+Definitions follow the paper. The test predictions (test_pred.csv) are written by `python main.py train`
+and must be placed under results/ as in the add(...) lines below (for example results/final_model_v3/fold0/test_pred.csv).
+Give one or more run names to recompute only those; the pooled file is then updated, not replaced.
 """
 import os, glob, sys, json
 import numpy as np, pandas as pd
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 R = os.path.join(ROOT, 'results')
 DIS = ['Healthy', 'NFLE', 'RBD', 'PLM', 'Insomnia', 'Narcolepsy']
 PCOLS_D = ['p_' + d for d in DIS]
