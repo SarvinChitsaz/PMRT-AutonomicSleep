@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "PMRT-AutonomicSleep"
+type: software
+authors:
+  - family-names: "Chitsaz"
+    given-names: "Sarvin"
+    affiliation: "Arak University"
+  - family-names: "Mahmudi"
+    given-names: "Zahra"
+  - family-names: "Sepahvand"
+    given-names: "Majid"
+    affiliation: "Arak University"
+repository-code: "https://github.com/SarvinChitsaz/PMRT-AutonomicSleep"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-21"
+# After the Zenodo release, add:  doi: "10.5281/zenodo.XXXXXXX"

@@ -1,0 +1,13 @@
+{
+  "title": "PMRT-AutonomicSleep: code and trained weights",
+  "upload_type": "software",
+  "description": "Code, trained weights and result tables for PMRT, a multi-task network that estimates heart rate, a relative stress index, sleep stage and sleep-disorder type from central EEG and chin EMG, without ECG at the input.",
+  "creators": [
+    {"name": "Chitsaz, Sarvin", "affiliation": "Arak University"},
+    {"name": "Mahmudi, Zahra"},
+    {"name": "Sepahvand, Majid", "affiliation": "Arak University"}
+  ],
+  "license": "MIT",
+  "keywords": ["sleep", "EEG", "EMG", "heart rate", "multi-task learning", "deep learning"],
+  "access_right": "open"
+}
