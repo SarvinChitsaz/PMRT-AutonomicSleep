@@ -135,7 +135,15 @@ python main.py build-cache --npz-dir /path/cap_processed --cache-dir /path/cap_d
 python main.py train --cache-dir /path/cap_dataset_cache --run-dir runs/pmrt_seed42 --seed 42
 ```
 
-`train` writes `runs/.../fold{k}/test_pred.csv`. Per-subject metrics and paired tests are computed from these files with the scripts in [`evaluation/`](evaluation/).
+### Recompute the metrics
+
+`train` writes `runs/.../fold{k}/test_pred.csv`. The predictions of the paper runs are not part of this repository. To recompute the metrics of a run, copy its five `test_pred.csv` files to `results/final_model_v3/fold0` ... `fold4` and run
+
+```bash
+python evaluation/per_subject_metrics.py final_model_v3
+```
+
+This writes per-subject and per-fold tables to `results/per_subject_metrics/` and `results/per_fold_metrics/` and updates `results/pooled_metrics_recomputed.csv`. `python evaluation/paired_tests.py` then compares runs subject by subject with a paired Wilcoxon test; it needs the per-subject tables of every run it names (see the script). The tables in [`results/`](results/) are the reference values for the numbers in this README.
 
 ### Trained weights
 
