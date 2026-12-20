@@ -139,7 +139,24 @@ python main.py train --cache-dir /path/cap_dataset_cache --run-dir runs/pmrt_see
 
 ### Trained weights
 
-The weights of the final model (seed 42, five folds, two checkpoints per fold) are in [`models/checkpoints/`](models/checkpoints/); see the README there for the file layout and how to load them.
+The weights of the final model (seed 42, five folds, two checkpoints per fold) are in [`models/checkpoints/`](models/checkpoints/); see the README there for the file layout.
+
+```python
+import torch
+from models.model import PMRTTemporal
+
+ck = torch.load("models/checkpoints/seed42/fold0/best_stress.pt", map_location="cpu")
+model = PMRTTemporal(L=12, stage_head=True)
+model.load_state_dict(ck["model"])
+model.eval()
+
+x = torch.randn(12, 2, 625)                 # 12 windows of 5 s at 125 Hz: channel 0 = EEG, channel 1 = chin EMG
+mask = torch.ones(1, 12, dtype=torch.bool)  # (batch, 12); True marks a real window
+with torch.no_grad():
+    out = model(x, mask)                    # dict: hr (12,), rmssd (12,), dis (12, 6), stg (12, 4)
+```
+
+`dis` and `stg` are logits. `hr` is a z-score and `rmssd` is a z-score of ln RMSSD, using the mean and SD of the training subjects of that fold. These statistics are not stored in the checkpoint; `Targets.decode` in [`src/losses.py`](src/losses.py) converts the outputs to bpm and ms once the cache of the data is built. `best_stress.pt` is the checkpoint for HR, RMSSD and stage, `best_dis.pt` for the disorder head.
 
 ---
 
