@@ -181,6 +181,15 @@ with torch.no_grad():
 
 If you use this code, please cite the paper (see [`CITATION.cff`](CITATION.cff)) and the archived release on Zenodo.
 
+```bibtex
+@unpublished{chitsaz2026pmrt,
+  author = {Chitsaz, Sarvin and Mahmudi, Zahra and Sepahvand, Majid},
+  title  = {{PMRT}: Multitask Estimation of Heart Rate, Sleep Stage and a Relative Stress Index During Sleep from Central {EEG} and Chin {EMG}, Without {ECG} at the Input},
+  note   = {Manuscript in preparation},
+  year   = {2026}
+}
+```
+
 ## Code availability
 
 GitHub: https://github.com/SarvinChitsaz/PMRT-AutonomicSleep. Archived version: https://doi.org/10.5281/zenodo.XXXXXXX.
