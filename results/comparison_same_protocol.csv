@@ -1,0 +1,11 @@
+Method,Inputs,Training recipe,Seeds,HR MAE (bpm),Stress AUC,Stage accuracy,Stage kappa,Disorder balanced acc,Healthy vs disorder AUC
+PMRT (mean of 3 seeds),EEG+EMG,PMRT,3,4.330 ± 0.052,0.727 ± 0.006,0.727 ± 0.024,0.597 ± 0.032,0.380 ± 0.004,0.797 ± 0.016
+PMRT (seed 42),EEG+EMG,PMRT,1,4.300,0.719,0.749,0.626,0.378,0.815
+TinySleepNet (adapted),EEG+EMG,PMRT,3 (mean),4.945,0.699,0.731,0.609,0.331,0.762
+Cheng-style VGG16 (adapted),EEG+EMG,PMRT,1,4.931,0.687,0.672,0.518,0.401,0.810
+Cheng-style VGG16 (adapted),EEG+EMG,own,1,5.012,0.691,0.672,0.481,0.350,0.812
+AttnSleep (adapted),EEG+EMG,PMRT,1,5.538,0.670,0.676,0.532,0.404,0.764
+EEGNet,EEG+EMG,PMRT,1,7.461,0.576,0.597,0.403,0.334,0.697
+Sharma-style (EEG wavelet-Hjorth),EEG,own,1,7.592,0.579,0.624,0.423,0.264,0.702
+Band power + RF,EEG+EMG,own,1,7.747,0.575,0.672,0.495,0.286,0.732
+Sharma-style (EMG wavelet-Hjorth),EMG,own,1,7.894,0.532,0.447,0.121,0.200,0.809
