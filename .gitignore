@@ -1,0 +1,24 @@
+# data and run outputs
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+cap_edf/
+cap_annotations/
+cap_processed/
+cap_dataset_cache/
+runs/
+*.npz
+x.npy
+
+# training state (the released weights best_stress.pt and best_dis.pt are tracked)
+last.pt
+
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+venv/
+.venv/
+.vscode/
+.idea/
+.DS_Store
