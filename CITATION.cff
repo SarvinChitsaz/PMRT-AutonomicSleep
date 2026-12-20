@@ -15,4 +15,4 @@ repository-code: "https://github.com/SarvinChitsaz/PMRT-AutonomicSleep"
 license: MIT
 version: "1.0.0"
 date-released: "2026-12-21"
-# After the Zenodo release, add:  doi: "10.5281/zenodo.XXXXXXX"
+doi: "10.5281/zenodo.25465081"

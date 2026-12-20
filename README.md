@@ -4,7 +4,7 @@
   <img src="https://img.shields.io/badge/Python-3.9%2B-blue" alt="Python">
   <img src="https://img.shields.io/badge/PyTorch-2.x-red" alt="PyTorch">
   <img src="https://img.shields.io/badge/License-MIT-green" alt="License">
-  <a href="https://doi.org/10.5281/zenodo.XXXXXXX"><img src="https://img.shields.io/badge/DOI-Zenodo-blue" alt="DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.25465081"><img src="https://img.shields.io/badge/DOI-Zenodo-blue" alt="DOI"></a>
 </p>
 
 Code, trained weights and result tables for the journal paper
@@ -183,7 +183,7 @@ If you use this code, please cite the paper (see [`CITATION.cff`](CITATION.cff))
 
 ## Code availability
 
-GitHub: https://github.com/SarvinChitsaz/PMRT-AutonomicSleep. Archived version: https://doi.org/10.5281/zenodo.XXXXXXX.
+GitHub: https://github.com/SarvinChitsaz/PMRT-AutonomicSleep. Archived version: https://doi.org/10.5281/zenodo.25465081.
 
 ## License
 
