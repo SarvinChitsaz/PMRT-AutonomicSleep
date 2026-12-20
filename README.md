@@ -82,7 +82,7 @@ Same subjects, folds and metric code ([`results/comparison_same_protocol.csv`](r
 | Band power + Random Forest | own | 1 | 7.747 | 0.575 | 0.672 | 0.495 | 0.286 | 0.732 |
 | Sharma-style (EMG only) | own | 1 | 7.894 | 0.532 | 0.447 | 0.121 | 0.200 | 0.809 |
 
-PMRT has the lowest HR error and the highest stress AUC. Sleep staging is on par with TinySleepNet. For disorder and healthy-vs-disorder the other methods are equal or higher, and the differences are not significant (subject bootstrap intervals include 0). Paired per-subject Wilcoxon tests of PMRT (seed 42) against AttnSleep and against Cheng-style VGG16 are in [`results/paired_tests_recomputed.csv`](results/paired_tests_recomputed.csv) and the paper; they are not corrected for multiple comparisons.
+PMRT has the lowest HR error and the highest stress AUC. Sleep staging is on par with TinySleepNet. For disorder and healthy-vs-disorder the other methods are equal or higher, and the differences are not significant (subject bootstrap intervals include 0). Paired per-subject Wilcoxon tests of PMRT (seed 42) against AttnSleep and against Cheng-style VGG16 are in [`results/paired_tests_recomputed.csv`](results/paired_tests_recomputed.csv) and the paper; they are not corrected for multiple comparisons. The bootstrap intervals resample subjects and do not include training variance.
 
 Sharma et al. (2022) uses EOG and EMG with epoch-wise 10-fold validation at 512 and 128 Hz. Our version uses the EMG only, with subject-wise folds. Only TinySleepNet was compared with its original paper in detail.
 
@@ -145,13 +145,10 @@ The weights of the final model (seed 42, five folds, two checkpoints per fold) a
 
 ## Limitations
 
-- PMRT has three seeds, TinySleepNet three, and the other methods one. Seed 42, whose weights and tables are shown, is the best PMRT seed.
-- All other methods are adapted re-implementations. Some use their own simple recipe.
-- The stress label comes from the ECG and is relative to each recording. RMSSD is estimated poorly (r = 0.21 for seed 42).
+- The stress index is relative to each recording and derived from the ECG, so it is not a direct measure of stress. RMSSD is estimated poorly (r = 0.21 for seed 42), so the index mostly reflects HR.
 - Possible ECG leakage into the chin EMG channel was not tested, so the claim is "without ECG at the input".
-- Few subjects in some disorder classes (Narcolepsy 5, Insomnia 9, PLM 10).
-- Statistical tests are not corrected for multiple comparisons. Bootstrap intervals resample subjects and do not include training variance.
-- Recording nfle27 was excluded and nfle12 was rejected in preprocessing (about 22% valid R-R intervals).
+- The other methods are our adapted re-implementations. PMRT and TinySleepNet have three seeds, the rest one. Seed 42, whose weights and tables are shown, is the best PMRT seed.
+- Some disorder classes have few subjects (Narcolepsy 5, Insomnia 9, PLM 10).
 
 ---
 

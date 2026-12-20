@@ -29,6 +29,10 @@ ECG is used only to build HR and RMSSD labels. The model never receives it.
 Healthy, NFLE, RBD, PLM, Insomnia, Narcolepsy form the 6-class disorder head. SDB (4 subjects) and Bruxism (2) have too
 few subjects for that head; their windows are still used for HR, RMSSD and sleep stage (label ignored for the disorder loss).
 
+## Excluded recordings
+
+This project uses 103 of the 108 recordings. Recording nfle27 was excluded (the reason was not recorded). Recording nfle12 was rejected in preprocessing because only about 22% of its R-R intervals were valid.
+
 ## Stress index
 
 `SI = z(HR) - z(RMSSD)`, z-scored within each record on raw RMSSD, stress if `SI > 1` (24.2% of windows).
