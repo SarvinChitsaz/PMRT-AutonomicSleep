@@ -171,7 +171,7 @@ with torch.no_grad():
 ## Limitations
 
 - The stress index is relative to each recording and derived from the ECG, so it is not a direct measure of stress. RMSSD is estimated poorly (r = 0.21 for seed 42), so the index mostly reflects HR.
-- Possible ECG leakage into the chin EMG channel was not tested, so the claim is "without ECG at the input".
+- A component locked to the R wave is present in the chin EMG of 28 of 30 tested recordings, and the EMG-only HR error is lower where it is stronger. Its share of the HR estimate is not measured, so the claim is "without ECG at the input".
 - The other methods are our adapted re-implementations. PMRT and TinySleepNet have three seeds, the rest one. Seed 42, whose weights and tables are shown, is the best PMRT seed.
 - Some disorder classes have few subjects (Narcolepsy 5, Insomnia 9, PLM 10).
 
